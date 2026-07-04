@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Akshad Dhawan - Resume</title>
+    <!-- Google Fonts: Lora for elegant serif print styling -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset & Print-specific setup */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 11px;
+            line-height: 1.21;
+            color: #111111;
+            background: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Page Setup for Screen View vs Print */
+        .resume-container {
+            width: 8.5in;
+            min-height: 11in;
+            margin: 0.15in auto;
+            background: #ffffff;
+            padding: 0.18in 0.4in 0.18in 0.4in;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        @media print {
+            body {
+                font-size: 10px;
+                line-height: 1.18;
+                color: #000000;
+            }
+            .resume-container {
+                width: 100%;
+                min-height: 100%;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+            }
+            @page {
+                size: letter;
+                margin: 0.12in 0.4in 0.12in 0.4in;
+            }
+            a {
+                text-decoration: none !important;
+            }
+        }
+
+        /* Header Formatting */
+        .header {
+            text-align: center;
+            margin-bottom: 2px;
+        }
+        .name {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #000000;
+            margin-bottom: 1px;
+        }
+        .location {
+            font-size: 10px;
+            margin-bottom: 1px;
+            color: #222222;
+        }
+        .contact-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            font-size: 10px;
+            margin-top: 2px;
+            margin-bottom: 2px;
+        }
+        .contact-item {
+            color: #111111;
+            text-decoration: none;
+        }
+        .contact-link {
+            color: #0033cc;
+            text-decoration: none;
+        }
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+        .separator {
+            color: #555555;
+            font-size: 10px;
+        }
+
+        /* Section Formatting */
+        .section {
+            margin-top: 3px;
+            page-break-inside: avoid;
+        }
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #000000;
+            border-bottom: 0.75px solid #000000;
+            padding-bottom: 1px;
+            margin-bottom: 2px;
+        }
+        /* Skills Lists */
+        .skills-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5px;
+        }
+        .skills-row {
+            display: flex;
+        }
+        .skills-label {
+            font-weight: 700;
+            width: 150px;
+            flex-shrink: 0;
+        }
+        .skills-content {
+            flex-grow: 1;
+        }
+
+        /* Certificates Row */
+        .certs-row {
+            display: flex;
+            flex-wrap: wrap;
+            row-gap: 1.5px;
+            column-gap: 8px;
+            justify-content: space-between;
+        }
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        .cert-link {
+            color: #0033cc;
+            text-decoration: none;
+        }
+        .cert-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Experiences & Education List Items */
+        .exp-item {
+            margin-bottom: 2.5px;
+            page-break-inside: avoid;
+        }
+        .exp-item:last-child {
+            margin-bottom: 0;
+        }
+        .row-bold {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 11px;
+            margin-bottom: 0.3px;
+        }
+        .row-sub {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #111111;
+            margin-bottom: 1.0px;
+        }
+        .bullets {
+            list-style-type: disc;
+            margin-left: 9px;
+            padding-left: 0;
+        }
+        .bullets li {
+            margin-bottom: 0.5px;
+            text-align: justify;
+        }
+        .bullets li:last-child {
+            margin-bottom: 0;
+        }
+ 
+        /* Projects Section */
+        .project-item {
+            margin-bottom: 2.5px;
+            page-break-inside: avoid;
+        }
+        .project-item:last-child {
+            margin-bottom: 0;
+        }
+        .project-header {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 1px;
+        }
+        .project-title {
+            font-weight: 700;
+            font-size: 9.0px;
+        }
+        .link-bracket {
+            color: #0033cc;
+            text-decoration: none;
+            font-size: 8.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 1px;
+        }
+        .link-bracket:hover {
+            text-decoration: underline;
+        }
+        .external-icon {
+            width: 8px;
+            height: 8px;
+            fill: #0033cc;
+        }
+
+        /* Achievements list */
+        .achievements-list {
+            list-style-type: disc;
+            margin-left: 9px;
+            padding-left: 0;
+        }
+        .achievements-list li {
+            margin-bottom: 0.8px;
+            text-align: justify;
+        }
+        .achievements-list li:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="name">Akshad Dhawan</h1>
+            <div class="location">Pune, Maharashtra, India</div>
+            <div class="contact-row">
+                <span class="contact-item">+91 9403025875</span>
+                <span class="separator">•</span>
+                <a href="mailto:akshaddhawan2@gmail.com" class="contact-item contact-link">akshaddhawan2@gmail.com</a>
+                <span class="separator">•</span>
+                <a href="https://www.linkedin.com/in/akshad-dhawan" target="_blank" class="contact-item contact-link">LinkedIn.com</a>
+                <span class="separator">•</span>
+                <a href="https://github.com/akshaddhawan" target="_blank" class="contact-item contact-link">GitHub.com</a>
+                <span class="separator">•</span>
+                <a href="https://akshads-portfolio-website.vercel.app/" target="_blank" class="contact-item contact-link">Portfolio Website</a>
+                <span class="separator">•</span>
+                <a href="https://leetcode.com/u/aC6a5fV60W/" target="_blank" class="contact-item contact-link">LeetCode</a>
+                <span class="separator">•</span>
+                <a href="https://www.codechef.com/users/hardman_16" target="_blank" class="contact-item contact-link">CodeChef</a>
+            </div>
+        </header>
+
+        <!-- Summary Section -->
+        <section class="section">
+            <h2 class="section-title">Summary</h2>
+            <p class="summary-text">
+                Results-driven Software Engineer and Full-Stack Developer with 3 years of experience building secure, high-performance web applications and CI/CD pipelines. Currently at IBM ISL, focusing on automation architectures and pipeline validation. Proficient in Java, React, Next.js, and system optimization, with an exceptional foundation in Data Structures, Algorithms (DSA), and competitive coding. Aiming to leverage my background in scalable architectures and automation to design next-generation enterprise platforms, solve complex algorithmic challenges, and drive engineering excellence in cloud-native technologies.
+            </p>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                <div class="skills-row">
+                    <span class="skills-label">Languages:</span>
+                    <span class="skills-content">Java, JavaScript, TypeScript, C++, SQL, Bash Scripting</span>
+                </div>
+                <div class="skills-row">
+                    <span class="skills-label">Databases & Caching:</span>
+                    <span class="skills-content">MongoDB, PostgreSQL</span>
+                </div>
+                <div class="skills-row">
+                    <span class="skills-label">Frameworks & Libraries:</span>
+                    <span class="skills-content">React.js, Next.js, Redux, Node.js, Express, Spring Boot</span>
+                </div>
+                <div class="skills-row">
+                    <span class="skills-label">Tools & Cloud:</span>
+                    <span class="skills-content">Git/GitHub, Docker, Jenkins, GitLab CI, AWS Services, Linux/Unix Shell</span>
+                </div>
+                <div class="skills-row">
+                    <span class="skills-label">Concepts:</span>
+                    <span class="skills-content">OOP, Data Structures, Algorithms, RESTful Web Services, CI/CD Automation</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section class="section">
+            <h2 class="section-title">Certificates</h2>
+            <div class="certs-row">
+                <div class="cert-item">
+                    <span>•</span>
+                    <a href="https://ibm-learning.udemy.com/certificate/UC-c909d5f9-284d-4783-a6bb-a62459f42f3c/" target="_blank" class="cert-link">AWS Cloud Practitioner</a>
+                </div>
+                <div class="cert-item">
+                    <span>•</span>
+                    <a href="https://ibm-learning.udemy.com/certificate/UC-3b099c01-785a-4370-8a0e-7f64324c4769/" target="_blank" class="cert-link">Clean Code Principles</a>
+                </div>
+                <div class="cert-item">
+                    <span>•</span>
+                    <a href="https://www.udemy.com/certificate/UC-484b7447-4a02-4bdd-b0e4-14312f322466/" target="_blank" class="cert-link">Linux Administration</a>
+                </div>
+                <div class="cert-item">
+                    <span>•</span>
+                    <a href="https://www.udemy.com/certificate/UC-6831dc57-2421-45d9-8fe8-74c0ce537cab/" target="_blank" class="cert-link">Docker / OCI Containers</a>
+                </div>
+                <div class="cert-item">
+                    <span>•</span>
+                    <a href="https://www.udemy.com/certificate/UC-3c5e7e3c-f368-4084-8502-202b063a9545/" target="_blank" class="cert-link">Jenkins Certification</a>
+                </div>
+                <div class="cert-item">
+                    <span>•</span>
+                    <a href="https://www.udemy.com/certificate/UC-208be6f1-2693-418c-b771-87da5fff45cd/" target="_blank" class="cert-link">AI / ML Foundation</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="section">
+            <h2 class="section-title">Experiences</h2>
+            
+            <!-- IBM -->
+            <div class="exp-item">
+                <div class="row-bold">
+                    <span>IBM - ISL <a href="https://www.ibm.com/products/guardium" target="_blank" class="link-bracket">[IBM Guardium]</a></span>
+                    <span>April 2024 – Present</span>
+                </div>
+                <div class="row-sub">
+                    <span>Software Engineer</span>
+                    <span>Pune, India</span>
+                </div>
+                <ul class="bullets">
+                    <li><strong>Cypress Coverage Expansion:</strong> Accelerated USTAP automated test coverage to &ge;90% by end of Q4 FY25 using Cypress, establishing robust quality gates and ensuring regression-test stability.</li>
+                    <li><strong>Selenium-to-Cypress Migration:</strong> Spearheaded the migration of 50% of legacy Selenium automated suites to Cypress, reducing test cycle runtimes by 80% and optimizing CI feedback speed.</li>
+                    <li><strong>Quality Initiative Leadership:</strong> Demonstrated strong ownership of USTAP quality initiatives end-to-end—orchestrating test planning, automated execution inside Jenkins, troubleshooting, and final sign-off.</li>
+                    <li><strong>GenAI-Driven Automation:</strong> Integrated enterprise-approved Generative AI tools (BOB) into the automation workflow, significantly improving script authoring efficiency and productivity.</li>
+                    <li><strong>CI/CD Pipeline Automation:</strong> Managed and enhanced test orchestration inside Jenkins pipelines, automating execution on commits to accelerate verification feedback loops.</li>
+                    <li><strong>Jenkins CI/CD Integration:</strong> Developed and integrated end-to-end test suites with Jenkins CI/CD pipelines, reducing manual testing efforts by over 50% and accelerating release cycles.</li>
+                    <li><strong>Real-Time Monitoring:</strong> Implemented real-time monitoring and alerting tools to detect test anomalies, improving pipeline reliability and debugging speed.</li>
+                    <li><strong>Cross-Functional Collaboration:</strong> Collaborated cross-functionally with QA, DevOps, and development teams to optimize regression testing, cutting QA cycles by 40%.</li>
+                    <li><strong>Test Coverage Expansion:</strong> Improved test coverage by 60% through identification of automation gaps and refactoring legacy test cases, leading to early defect detection and improved product quality.</li>
+                </ul>
+            </div>
+
+            <!-- Altizon Systems (SE) -->
+            <div class="exp-item">
+                <div class="row-bold">
+                    <span>Altizon Systems <a href="https://altizon.com/dfx-the-intelligence-layer-for-the-digital-factory" target="_blank" class="link-bracket">[DFX Product]</a></span>
+                    <span>Jul 2023 – Oct 2023</span>
+                </div>
+                <div class="row-sub">
+                    <span>Software Engineer</span>
+                    <span>Pune, India</span>
+                </div>
+                <ul class="bullets">
+                    <li><strong>Reporting Dashboards:</strong> Improved and expanded reporting dashboards for a major Indian bottling company, adding complex query parameters and visual charts with React.js and Materio UI.</li>
+                    <li><strong>Latency Optimization:</strong> Analyzed application latency and optimized critical frontend/backend functions, reducing page execution times and significantly enhancing overall website efficiency.</li>
+                    <li><strong>DFX Product API Integration:</strong> Developed and optimized RESTful APIs in Node.js for seamless data synchronization across shop-floor gateways and Cloud servers.</li>
+                    <li><strong>Defect Alerts & Charts:</strong> Integrated React ApexCharts to build intuitive dashboards and implemented email alert systems for immediate communication of bottling defects.</li>
+                    <li><strong>Database Aggregation:</strong> Designed complex MongoDB aggregation pipelines to process structured telemetry logs, reducing database search and query times by 35%.</li>
+                </ul>
+            </div>
+
+            <!-- Altizon Systems (Intern) -->
+            <div class="exp-item">
+                <div class="row-bold">
+                    <span>Altizon Systems <a href="https://altizon.com/dfx-the-intelligence-layer-for-the-digital-factory" target="_blank" class="link-bracket">[DFX Product]</a></span>
+                    <span>Jan 2023 – Jun 2023</span>
+                </div>
+                <div class="row-sub">
+                    <span>Software Engineer Intern</span>
+                    <span>Pune, India</span>
+                </div>
+                <ul class="bullets">
+                    <li><strong>Email Notification Alerts:</strong> Developed and integrated automated email notification alerts triggered on background task or ETL ingestion failures, ensuring rapid attention from stakeholders.</li>
+                    <li><strong>UI Component Migration:</strong> Successfully migrated legacy enterprise dashboard components from Material UI to Materio, fixing breaking UI changes.</li>
+                    <li><strong>React Hooks Migration:</strong> Refactored legacy React class-based components into modern, readable functional components with React Hooks.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section">
+            <h2 class="section-title">Projects</h2>
+            
+            <!-- AI Fitness Assistant -->
+            <div class="project-item">
+                <div class="project-header">
+                    <span class="project-title">AI Fitness Assistant</span>
+                    <a href="https://ai-fitness-trainer-mu-dusky.vercel.app/" target="_blank" class="link-bracket">
+                        [ Live Demo
+                        <svg class="external-icon" viewBox="0 0 24 24"><path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"/></svg>
+                        ]
+                    </a>
+                    <a href="https://github.com/akshaddhawan/AI-Fitness-Trainer" target="_blank" class="link-bracket">
+                        [ GitHub Repo
+                        <svg class="external-icon" viewBox="0 0 24 24"><path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"/></svg>
+                        ]
+                    </a>
+                </div>
+                <ul class="bullets">
+                    <li>Developed an intelligent conversational fitness companion using Next.js, Tailwind CSS, and Shadcn UI, featuring real-time program generation for customized workout routines and diet programs.</li>
+                    <li>Integrated Vapi Voice AI and Gemini AI for hands-free interactive voice dialogs, storing session states and user data dynamically via Clerk authentication and a Convex database.</li>
+                </ul>
+            </div>
+
+            <!-- Video Calling Interview Platform -->
+            <div class="project-item">
+                <div class="project-header">
+                    <span class="project-title">Video Calling Interview Platform</span>
+                    <a href="https://akshads-interview-website.vercel.app/" target="_blank" class="link-bracket">
+                        [ Live Demo
+                        <svg class="external-icon" viewBox="0 0 24 24"><path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"/></svg>
+                        ]
+                    </a>
+                    <a href="https://github.com/akshaddhawan/Remote-Interview-Website" target="_blank" class="link-bracket">
+                        [ GitHub Repo
+                        <svg class="external-icon" viewBox="0 0 24 24"><path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"/></svg>
+                        ]
+                    </a>
+                </div>
+                <ul class="bullets">
+                    <li>Engineered a full-stack, low-latency video conferencing platform for mock and remote interview rounds using Next.js, TypeScript, and Tailwind CSS.</li>
+                    <li>Implemented interactive multi-user video calling channels, real-time screen sharing, and recording controls powered by Stream SDK and Clerk auth with Convex storage.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section class="section">
+            <h2 class="section-title">Achievements</h2>
+            <ul class="achievements-list">
+                <li>Achieved <a href="https://leetcode.com/u/aC6a5fV60W/" target="_blank" class="contact-link"><strong>LeetCode</strong></a> rating of <strong>2100+ (Top 2% globally)</strong>.
+                    <a href="https://leetcode.com/u/aC6a5fV60W/" target="_blank" class="link-bracket">
+                        [ Profile
+                        <svg class="external-icon" viewBox="0 0 24 24"><path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"/></svg>
+                        ]
+                    </a>
+                </li>
+                <li>Earned <strong>5-Star</strong> rank on <a href="https://www.codechef.com/users/hardman_16" target="_blank" class="contact-link"><strong>CodeChef</strong></a> (Max Rating: <strong>2198</strong>).
+                    <a href="https://www.codechef.com/users/hardman_16" target="_blank" class="link-bracket">
+                        [ Profile
+                        <svg class="external-icon" viewBox="0 0 24 24"><path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"/></svg>
+                        ]
+                    </a>
+                </li>
+                <li>Honored with repeated <strong>Managers Appreciation</strong> awards from IBM engineering leadership for stabilizing critical legacy modules and accelerating hotfix delivery pipelines.</li>
+            </ul>
+        </section>
+
+        <!-- Education Section -->
+        <section class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="exp-item">
+                <div class="row-bold">
+                    <span>Vishwakarma Institute of Technology (VIT), Pune</span>
+                    <span>June 2019 – 2023</span>
+                </div>
+                <div class="row-sub">
+                    <span>B.Tech in Electronic and Telecomm.</span>
+                    <span>Pune, India</span>
+                </div>
+                <div class="row-sub" style="font-size: 8.5px; color: #111111; margin-bottom: 0; display: block;">
+                    <span>CGPA: 8.26/10.0</span>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
