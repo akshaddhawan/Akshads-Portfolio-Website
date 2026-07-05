@@ -17,14 +17,36 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Main Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=1.0.1">
+    <link rel="stylesheet" href="style.css?v=2.0.0">
     
-    <!-- Three.js and GSAP for 3D & Animations -->
+    <!-- Three.js (modern UMD build) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP & ScrollTrigger -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 </head>
 <body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-orbit">
+                <div class="preloader-planet"></div>
+            </div>
+            <div class="preloader-orbit preloader-orbit-2">
+                <div class="preloader-planet preloader-planet-2"></div>
+            </div>
+            <div class="preloader-orbit preloader-orbit-3">
+                <div class="preloader-planet preloader-planet-3"></div>
+            </div>
+            <div class="preloader-core"></div>
+            <p class="preloader-text">Initializing Universe<span class="dot-anim">...</span></p>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
     <!-- 3D Canvas Background -->
     <canvas id="bg-canvas"></canvas>
 
@@ -44,7 +66,7 @@
                 <a href="#contact" class="nav-link" id="link-contact"><i class="fa-regular fa-envelope"></i> Contact</a>
             </nav>
             <div class="nav-actions">
-                <button class="btn btn-primary btn-nav" id="btn-open-resume"><i class="fa-solid fa-file-invoice"></i> Resume</button>
+                <a href="Akshad_Dhawan_Resume.pdf" download="Akshad_Dhawan_Resume.pdf" class="btn btn-primary btn-nav magnetic" id="btn-open-resume"><i class="fa-solid fa-download"></i> Resume</a>
                 <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle menu">
                     <span></span>
                     <span></span>
@@ -55,7 +77,7 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="hero-section" id="home">
+    <section class="hero-section" id="home" data-section-color="blue">
         <div class="hero-content">
             <div class="hero-badge" id="hero-badge">
                 <span class="pulse-dot"></span> Software Engineer @ IBM
@@ -68,22 +90,20 @@
                 Hi, I'm <strong>Akshad Dhawan</strong>. A software engineer specializing in Java, React.js, data security solutions, automated pipelines, and algorithm design. Top 2% rating on LeetCode.
             </p>
             <div class="hero-cta" id="hero-cta">
-                <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-compass"></i> Explore Projects</a>
-                <button class="btn btn-secondary" id="btn-hero-resume"><i class="fa-solid fa-eye"></i> View Resume</button>
+                <a href="#projects" class="btn btn-primary magnetic"><i class="fa-solid fa-compass"></i> Explore Projects</a>
+                <button class="btn btn-secondary magnetic" id="btn-hero-resume"><i class="fa-solid fa-eye"></i> View Resume</button>
             </div>
             <div class="hero-socials" id="hero-socials">
-                <a href="https://github.com/akshaddhawan" target="_blank" class="social-icon-btn" title="GitHub" id="social-git"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/akshad-dhawan" target="_blank" class="social-icon-btn" title="LinkedIn" id="social-in"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="https://leetcode.com/u/aC6a5fV60W/" target="_blank" class="social-icon-btn" title="LeetCode" id="social-lc"><i class="fa-code-branch fa-solid"></i> <span class="badge-icon-text">LC</span></a>
-                <a href="https://www.codechef.com/users/hardman_16" target="_blank" class="social-icon-btn" title="CodeChef" id="social-cc"><i class="fa-solid fa-code"></i> <span class="badge-icon-text">CC</span></a>
-                <a href="mailto:akshaddhawan2@gmail.com" class="social-icon-btn" title="Email" id="social-mail"><i class="fa-regular fa-envelope"></i></a>
+                <a href="https://github.com/akshaddhawan" target="_blank" class="social-icon-btn magnetic" title="GitHub" id="social-git"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/akshad-dhawan" target="_blank" class="social-icon-btn magnetic" title="LinkedIn" id="social-in"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://leetcode.com/u/aC6a5fV60W/" target="_blank" class="social-icon-btn magnetic" title="LeetCode" id="social-lc"><i class="fa-code-branch fa-solid"></i> <span class="badge-icon-text">LC</span></a>
+                <a href="https://www.codechef.com/users/hardman_16" target="_blank" class="social-icon-btn magnetic" title="CodeChef" id="social-cc"><i class="fa-solid fa-code"></i> <span class="badge-icon-text">CC</span></a>
+                <a href="mailto:akshaddhawan2@gmail.com" class="social-icon-btn magnetic" title="Email" id="social-mail"><i class="fa-regular fa-envelope"></i></a>
             </div>
         </div>
         <div class="hero-visual">
-            <div class="cube-container">
-                <div class="3d-element-wrapper">
-                    <!-- Three.js will inject interactive visual elements here, or we let the full canvas background run the show. We can also build a mini canvas helper here. -->
-                </div>
+            <div class="hero-3d-wrapper">
+                <canvas id="hero-3d"></canvas>
             </div>
         </div>
         <div class="scroll-indicator" id="scroll-indicator">
@@ -96,11 +116,11 @@
 
     <main class="main-content">
         <!-- About Section -->
-        <section class="section about-section" id="about">
+        <section class="section about-section" id="about" data-section-color="purple">
             <div class="container">
                 <h2 class="section-title text-center"><span class="gradient-text">About Me</span></h2>
                 <div class="about-grid">
-                    <div class="about-card glass-card">
+                    <div class="about-card glass-card tilt-card">
                         <div class="about-header">
                             <div class="profile-avatar">
                                 <i class="fa-solid fa-laptop-code"></i>
@@ -114,7 +134,7 @@
                             I am a results-driven Software Engineer with 3 years of hands-on experience designing and building secure, high-performance web applications and CI/CD pipelines. Currently at IBM, I focus on Guardium Data Protection, developing reliable Linux-based pipelines, optimizing core Java APIs, and developing security analytics dashboards.
                         </p>
                         <p class="about-text">
-                            With a strong foundation in data structures and competitive programming (LeetCode Rating: 2100+, top 2% globally), I excel at analyzing performance bottlenecks, creating optimal database aggregation pipelines, and transforming complex business criteria into robust, maintainable backend services.
+                            With an exceptional foundation in Data Structures, Algorithms (DSA), and competitive coding (LeetCode Rating: 2100+, top 2% globally), I excel at analyzing performance bottlenecks, creating optimal database aggregation pipelines, and transforming complex business criteria into robust, maintainable backend services.
                         </p>
                         <div class="contact-quick-list">
                             <div class="contact-item">
@@ -136,7 +156,7 @@
         </section>
 
         <!-- Work Experience Section -->
-        <section class="section experience-section" id="experience">
+        <section class="section experience-section" id="experience" data-section-color="teal">
             <div class="container">
                 <h2 class="section-title text-center"><span class="gradient-text">Work Experience</span></h2>
                 <div class="timeline">
@@ -159,6 +179,10 @@
                                 <li>Refactored and maintained UI portals in React.js, implementing real-time security dashboard grids and audit-log visualization tools.</li>
                                 <li>Collaborated on Linux security configurations, optimizing OS kernel monitoring and database event interceptions.</li>
                                 <li>Engineered automated testing frameworks (JUnit and integration test scripts) to maintain Guardium stability and achieve over 90% regression-test reliability.</li>
+                                <li><strong>Jenkins CI/CD Integration:</strong> Developed and integrated end-to-end test suites with Jenkins CI/CD pipelines, reducing manual testing efforts by over 50% and accelerating release cycles.</li>
+                                <li><strong>Real-Time Monitoring:</strong> Implemented real-time monitoring and alerting tools to detect test anomalies, improving pipeline reliability and debugging speed.</li>
+                                <li><strong>Cross-Functional Collaboration:</strong> Collaborated cross-functionally with QA, DevOps, and development teams to optimize regression testing, cutting QA cycles by 40%.</li>
+                                <li><strong>Test Coverage Expansion:</strong> Improved test coverage by 60% through identification of automation gaps and refactoring legacy test cases, leading to early defect detection and improved product quality.</li>
                             </ul>
                             <div class="tech-tags">
                                 <span class="tag">Java</span>
@@ -217,7 +241,6 @@
                                 <li>Developed and integrated automated email notification alerts triggered on background task or ETL ingestion failures, ensuring rapid attention from stakeholders.</li>
                                 <li>Successfully migrated legacy enterprise dashboard components from Material UI to Materio, fixing breaking UI changes.</li>
                                 <li>Refactored legacy React class-based components into modern, readable functional components with React Hooks.</li>
-                                <li>Authored and maintained comprehensive developer documentation of the UI migration, outlining resolved dependencies and testing scenarios.</li>
                             </ul>
                             <div class="tech-tags">
                                 <span class="tag">React.js</span>
@@ -233,110 +256,110 @@
         </section>
 
         <!-- Skills Section -->
-        <section class="section skills-section" id="skills">
+        <section class="section skills-section" id="skills" data-section-color="pink">
             <div class="container">
                 <h2 class="section-title text-center"><span class="gradient-text">Skills & Technologies</span></h2>
                 <div class="skills-grid">
                     <!-- Languages -->
-                    <div class="skill-card glass-card" id="skill-languages">
+                    <div class="skill-card glass-card tilt-card" id="skill-languages">
                         <div class="skill-icon"><i class="fa-solid fa-language"></i></div>
                         <h3>Languages</h3>
                         <div class="skill-items">
                             <div class="skill-item">
                                 <span class="skill-name">Java</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="90" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">JavaScript / TypeScript</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 95%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="95" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">C++</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="85" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">SQL</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="80" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">Bash Scripting</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="80" style="width: 0%;"></div></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Frontend -->
-                    <div class="skill-card glass-card" id="skill-frontend">
+                    <div class="skill-card glass-card tilt-card" id="skill-frontend">
                         <div class="skill-icon"><i class="fa-brands fa-react"></i></div>
                         <h3>Frontend</h3>
                         <div class="skill-items">
                             <div class="skill-item">
                                 <span class="skill-name">React.js / Redux</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 95%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="95" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">Next.js / HTML & CSS</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="85" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">Material UI / Materio</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="90" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">ApexCharts</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="80" style="width: 0%;"></div></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Backend & DB -->
-                    <div class="skill-card glass-card" id="skill-backend">
+                    <div class="skill-card glass-card tilt-card" id="skill-backend">
                         <div class="skill-icon"><i class="fa-solid fa-server"></i></div>
                         <h3>Backend & Databases</h3>
                         <div class="skill-items">
                             <div class="skill-item">
                                 <span class="skill-name">Node.js / Express</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="90" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">Spring Boot (Java)</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="75" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">MongoDB & Pipelines</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="90" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">RESTful Web Services</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="90" style="width: 0%;"></div></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- DevOps & Tools -->
-                    <div class="skill-card glass-card" id="skill-devops">
+                    <div class="skill-card glass-card tilt-card" id="skill-devops">
                         <div class="skill-icon"><i class="fa-solid fa-gears"></i></div>
                         <h3>DevOps & Cloud</h3>
                         <div class="skill-items">
                             <div class="skill-item">
                                 <span class="skill-name">CI/CD (Jenkins, GitLab CI)</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="85" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">Docker & Containers</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="85" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">Linux / Unix Shell</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="90" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">AWS Services</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="80" style="width: 0%;"></div></div>
                             </div>
                             <div class="skill-item">
                                 <span class="skill-name">Git & Git Workflows</span>
-                                <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+                                <div class="skill-bar"><div class="skill-fill" data-width="90" style="width: 0%;"></div></div>
                             </div>
                         </div>
                     </div>
@@ -345,12 +368,12 @@
         </section>
 
         <!-- Achievements Section -->
-        <section class="section achievements-section" id="achievements">
+        <section class="section achievements-section" id="achievements" data-section-color="gold">
             <div class="container">
                 <h2 class="section-title text-center"><span class="gradient-text">Achievements</span></h2>
                 <div class="achievements-grid">
                     <!-- Achievement 1 -->
-                    <div class="achievement-card glass-card" id="ach-lc">
+                    <div class="achievement-card glass-card tilt-card" id="ach-lc">
                         <div class="achievement-icon lc-icon"><i class="fa-solid fa-code-merge"></i></div>
                         <h3 class="counter" data-target="2100">0</h3>
                         <p class="achievement-label">LeetCode Rating (Top 2%)</p>
@@ -358,15 +381,15 @@
                         <a href="https://leetcode.com/u/aC6a5fV60W/" target="_blank" class="achievement-link">Profile <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                     </div>
                     <!-- Achievement 2 -->
-                    <div class="achievement-card glass-card" id="ach-cc">
+                    <div class="achievement-card glass-card tilt-card" id="ach-cc">
                         <div class="achievement-icon cc-icon"><i class="fa-solid fa-star"></i></div>
-                        <h3 class="counter" data-target="2000">0</h3>
+                        <h3 class="counter" data-target="2198">0</h3>
                         <p class="achievement-label">CodeChef 5-Star Coder</p>
                         <p class="achievement-desc">Active participant in competitive coding contests, ranking in top tiers globally for problem-solving speed and accuracy.</p>
                         <a href="https://www.codechef.com/users/hardman_16" target="_blank" class="achievement-link">Profile <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                     </div>
                     <!-- Achievement 3 -->
-                    <div class="achievement-card glass-card" id="ach-ibm">
+                    <div class="achievement-card glass-card tilt-card" id="ach-ibm">
                         <div class="achievement-icon ibm-icon"><i class="fa-solid fa-award"></i></div>
                         <h3>IBM Managers' Praise</h3>
                         <p class="achievement-label">Performance & Reliability</p>
@@ -377,75 +400,56 @@
         </section>
 
         <!-- Projects Section -->
-        <section class="section projects-section" id="projects">
+        <section class="section projects-section" id="projects" data-section-color="blue">
             <div class="container">
                 <h2 class="section-title text-center"><span class="gradient-text">Projects & Work Portfolio</span></h2>
                 <div class="projects-grid">
                     <!-- Project 1 -->
-                    <div class="project-card glass-card" id="proj-guardium">
+                    <div class="project-card glass-card tilt-card" id="proj-fitness">
                         <div class="project-media">
-                            <div class="project-icon-wrapper"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="project-icon-wrapper"><i class="fa-solid fa-dumbbell"></i></div>
                         </div>
                         <div class="project-content">
-                            <h3>Guardium Threat Analytics Console</h3>
+                            <h3>AI Fitness Assistant</h3>
                             <p class="project-text">
-                                An enterprise-level real-time data security visualizer designed to ingest database activity logs. It features aggregate querying, pipeline optimization using MongoDB index structures, and interactive data visualization for threat indicators.
+                                An intelligent conversational fitness companion that generates custom diet programs and personalized workout routines based on user goals, physical conditions, and voice/chat inputs.
                             </p>
                             <div class="tech-tags">
-                                <span class="tag">React.js</span>
-                                <span class="tag">Node.js</span>
-                                <span class="tag">MongoDB</span>
-                                <span class="tag">ApexCharts</span>
+                                <span class="tag">Next.js</span>
+                                <span class="tag">React</span>
+                                <span class="tag">Vapi Voice AI</span>
+                                <span class="tag">Gemini AI</span>
+                                <span class="tag">Convex</span>
+                                <span class="tag">Clerk</span>
                             </div>
                             <div class="project-links">
-                                <a href="https://github.com/akshaddhawan" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-brands fa-github"></i> Code</a>
-                                <a href="https://altizon.com/dfx-the-intelligence-layer-for-the-digital-factory" target="_blank" class="btn btn-primary btn-sm"><i class="fa-solid fa-link"></i> Product Info</a>
+                                <a href="https://github.com/akshaddhawan/AI-Fitness-Trainer" target="_blank" class="btn btn-secondary btn-sm magnetic"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="https://ai-fitness-trainer-mu-dusky.vercel.app/" target="_blank" class="btn btn-primary btn-sm magnetic"><i class="fa-solid fa-play"></i> Live Demo</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Project 2 -->
-                    <div class="project-card glass-card" id="proj-algo">
+                    <div class="project-card glass-card tilt-card" id="proj-interview">
                         <div class="project-media">
-                            <div class="project-icon-wrapper"><i class="fa-solid fa-circle-nodes"></i></div>
+                            <div class="project-icon-wrapper"><i class="fa-solid fa-video"></i></div>
                         </div>
                         <div class="project-content">
-                            <h3>AlgoVisualizer & DP Sandbox</h3>
+                            <h3>Video Calling Interview Platform</h3>
                             <p class="project-text">
-                                An interactive playground visualizing execution of sorting, pathfinding (Dijkstra, A*, DFS/BFS), and dynamic programming operations. Displays complexity statistics, step-by-step executions, and structural graph adjustments.
+                                A real-time video calling and interview scheduling platform featuring high-fidelity video channels, screen sharing capabilities, session recording, and secure authentication controls.
                             </p>
                             <div class="tech-tags">
+                                <span class="tag">Next.js</span>
                                 <span class="tag">TypeScript</span>
-                                <span class="tag">HTML5 Canvas</span>
-                                <span class="tag">React.js</span>
-                                <span class="tag">Web Workers</span>
+                                <span class="tag">Stream API</span>
+                                <span class="tag">Convex</span>
+                                <span class="tag">Clerk</span>
+                                <span class="tag">Tailwind</span>
                             </div>
                             <div class="project-links">
-                                <a href="https://github.com/akshaddhawan" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-brands fa-github"></i> Code</a>
-                                <a href="#home" class="btn btn-primary btn-sm"><i class="fa-solid fa-play"></i> Live Demo</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 3 -->
-                    <div class="project-card glass-card" id="proj-devops">
-                        <div class="project-media">
-                            <div class="project-icon-wrapper"><i class="fa-solid fa-network-wired"></i></div>
-                        </div>
-                        <div class="project-content">
-                            <h3>CI/CD Metrics Insights Engine</h3>
-                            <p class="project-text">
-                                A dashboard integrating with Jenkins and GitLab APIs to pull repository analytics and build metrics. Detects frequent deployment hurdles, tracks pipeline build failures, and triggers automatic alerts to Slack/Email using Dockerized workers.
-                            </p>
-                            <div class="tech-tags">
-                                <span class="tag">Java</span>
-                                <span class="tag">Spring Boot</span>
-                                <span class="tag">Docker</span>
-                                <span class="tag">PostgreSQL</span>
-                                <span class="tag">API Integration</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/akshaddhawan" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="https://github.com/akshaddhawan/Remote-Interview-Website" target="_blank" class="btn btn-secondary btn-sm magnetic"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="https://akshads-interview-website.vercel.app/" target="_blank" class="btn btn-primary btn-sm magnetic"><i class="fa-solid fa-play"></i> Live Demo</a>
                             </div>
                         </div>
                     </div>
@@ -454,7 +458,7 @@
         </section>
 
         <!-- Certifications Section -->
-        <section class="section certifications-section" id="certifications">
+        <section class="section certifications-section" id="certifications" data-section-color="teal">
             <div class="container">
                 <h2 class="section-title text-center"><span class="gradient-text">Certifications</span></h2>
                 <div class="certs-grid">
@@ -479,7 +483,7 @@
                     </a>
 
                     <!-- Cert 3 -->
-                    <a href="https://ibm-learning.udemy.com/certificate/UC-c909d5f9-284d-4783-a6bb-a62459f42f3c/" target="_blank" class="cert-card glass-card" id="cert-linux">
+                    <a href="https://www.udemy.com/certificate/UC-484b7447-4a02-4bdd-b0e4-14312f322466/" target="_blank" class="cert-card glass-card" id="cert-linux">
                         <div class="cert-icon"><i class="fa-brands fa-linux"></i></div>
                         <div class="cert-info">
                             <h4>Linux Administration</h4>
@@ -489,16 +493,26 @@
                     </a>
 
                     <!-- Cert 4 -->
-                    <a href="https://ibm-learning.udemy.com/certificate/UC-c909d5f9-284d-4783-a6bb-a62459f42f3c/" target="_blank" class="cert-card glass-card" id="cert-docker">
+                    <a href="https://www.udemy.com/certificate/UC-6831dc57-2421-45d9-8fe8-74c0ce537cab/" target="_blank" class="cert-card glass-card" id="cert-docker">
                         <div class="cert-icon"><i class="fa-brands fa-docker"></i></div>
                         <div class="cert-info">
-                            <h4>Docker Mastery & Containers</h4>
+                            <h4>Docker / OCI Containers</h4>
                             <p>Udemy Professional Certificate</p>
                         </div>
                         <div class="cert-link-arrow"><i class="fa-solid fa-chevron-right"></i></div>
                     </a>
 
                     <!-- Cert 5 -->
+                    <a href="https://www.udemy.com/certificate/UC-3c5e7e3c-f368-4084-8502-202b063a9545/" target="_blank" class="cert-card glass-card" id="cert-jenkins">
+                        <div class="cert-icon"><i class="fa-brands fa-jenkins"></i></div>
+                        <div class="cert-info">
+                            <h4>Jenkins Certification</h4>
+                            <p>Udemy Professional Certificate</p>
+                        </div>
+                        <div class="cert-link-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    </a>
+
+                    <!-- Cert 6 -->
                     <a href="https://www.udemy.com/certificate/UC-208be6f1-2693-418c-b771-87da5fff45cd/" target="_blank" class="cert-card glass-card" id="cert-aiml">
                         <div class="cert-icon"><i class="fa-solid fa-brain"></i></div>
                         <div class="cert-info">
@@ -512,7 +526,7 @@
         </section>
 
         <!-- Contact Section -->
-        <section class="section contact-section" id="contact">
+        <section class="section contact-section" id="contact" data-section-color="purple">
             <div class="container">
                 <h2 class="section-title text-center"><span class="gradient-text">Get In Touch</span></h2>
                 <div class="contact-wrapper glass-card">
@@ -557,7 +571,7 @@
                             <label for="form-message">Message</label>
                             <textarea id="form-message" rows="5" placeholder="Hey Akshad, let's talk about..." required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-block" id="btn-submit-contact"><i class="fa-regular fa-paper-plane"></i> Send Message</button>
+                        <button type="submit" class="btn btn-primary btn-block magnetic" id="btn-submit-contact"><i class="fa-regular fa-paper-plane"></i> Send Message</button>
                     </form>
                 </div>
             </div>
@@ -589,130 +603,7 @@
             </div>
             
             <div class="resume-modal-body">
-                <!-- PRINTABLE RESUME TARGET -->
-                <div class="printable-resume" id="resume-printable-area">
-                    <div class="resume-header">
-                        <h1 class="resume-name">AKSHAD DHAWAN</h1>
-                        <div class="resume-subtitle">Software Engineer | Full Stack & DevOps Specialist</div>
-                        <div class="resume-contact-grid">
-                            <span><i class="fa-regular fa-envelope"></i> akshaddhawan2@gmail.com</span>
-                            <span><i class="fa-solid fa-phone"></i> +91 9403025875</span>
-                            <span><i class="fa-brands fa-linkedin"></i> linkedin.com/in/akshad-dhawan</span>
-                            <span><i class="fa-brands fa-github"></i> github.com/akshaddhawan</span>
-                            <span><i class="fa-solid fa-code"></i> leetcode.com/u/aC6a5fV60W/</span>
-                            <span><i class="fa-solid fa-circle-nodes"></i> codechef.com/users/hardman_16</span>
-                        </div>
-                    </div>
-
-                    <div class="resume-body-grid">
-                        <!-- Left Column: Experience & Projects -->
-                        <div class="resume-col-left">
-                            <div class="resume-section">
-                                <h3 class="resume-section-title"><i class="fa-solid fa-briefcase"></i> Work Experience</h3>
-                                
-                                <div class="resume-job">
-                                    <div class="resume-job-header">
-                                        <strong>Software Engineer</strong>
-                                        <span>Nov 2023 - Present</span>
-                                    </div>
-                                    <div class="resume-job-company">IBM | Pune, India</div>
-                                    <ul class="resume-bullets">
-                                        <li>Design, optimize, and maintain Java-based daemon agents for <strong>IBM Guardium Data Protection</strong>, handling event intercept and data streaming under high db loads.</li>
-                                        <li>Optimize CI/CD pipelines in Jenkins and shell script, reducing build/test cycles.</li>
-                                        <li>Refactor Guardium user portal using React.js, improving real-time log search visualizations.</li>
-                                    </ul>
-                                </div>
-
-                                <div class="resume-job">
-                                    <div class="resume-job-header">
-                                        <strong>Software Engineer</strong>
-                                        <span>Jul 2023 - Oct 2023</span>
-                                    </div>
-                                    <div class="resume-job-company">Altizon Inc. | Pune, India</div>
-                                    <ul class="resume-bullets">
-                                        <li>Improved dashboard reports for a bottling client with React.js, Materio UI and ApexCharts.</li>
-                                        <li>Designed complex MongoDB aggregation pipelines, reducing telemetry query times by 35%.</li>
-                                        <li>Built secure RESTful APIs in Node.js/Express for low-latency machine telemetry transmission.</li>
-                                    </ul>
-                                </div>
-
-                                <div class="resume-job">
-                                    <div class="resume-job-header">
-                                        <strong>Software Engineer Intern</strong>
-                                        <span>Jan 2023 - Jun 2023</span>
-                                    </div>
-                                    <div class="resume-job-company">Altizon Inc. | Pune, India</div>
-                                    <ul class="resume-bullets">
-                                        <li>Migrated user components from Material UI to Materio, refactoring class elements to functional.</li>
-                                        <li>Integrated automated alerts notifying failures in critical data synchronization tasks.</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <div class="resume-section">
-                                <h3 class="resume-section-title"><i class="fa-solid fa-diagram-project"></i> Projects</h3>
-                                
-                                <div class="resume-project">
-                                    <strong>Guardium Security Console:</strong> Built a dashboard displaying db activity logs and threats using React.js, Node.js, and MongoDB aggregates.
-                                </div>
-                                <div class="resume-project">
-                                    <strong>AlgoVisualizer & DP Sandbox:</strong> Created a pathfinding and dynamic programming visualization canvas tool using TypeScript and React.
-                                </div>
-                                <div class="resume-project">
-                                    <strong>CI/CD Ingestion Engine:</strong> Built automated Slack/Email alert relays analyzing Jenkins pipeline statuses in Java/Spring Boot.
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right Column: Skills, Achievements, Certs -->
-                        <div class="resume-col-right">
-                            <div class="resume-section">
-                                <h3 class="resume-section-title"><i class="fa-solid fa-gear"></i> Skills</h3>
-                                <div class="resume-skill-group">
-                                    <strong>Languages:</strong> Java, JavaScript, TypeScript, C++, SQL, Bash scripting.
-                                </div>
-                                <div class="resume-skill-group">
-                                    <strong>Frontend:</strong> React.js, Redux, Next.js, Material UI, Materio, ApexCharts.
-                                </div>
-                                <div class="resume-skill-group">
-                                    <strong>Backend & DB:</strong> Node.js, Express, Spring Boot, MongoDB, PostgreSQL, REST APIs.
-                                </div>
-                                <div class="resume-skill-group">
-                                    <strong>DevOps & Tools:</strong> Docker, AWS, Jenkins, Linux, Git, CI/CD automation.
-                                </div>
-                            </div>
-
-                            <div class="resume-section">
-                                <h3 class="resume-section-title"><i class="fa-solid fa-trophy"></i> Key Achievements</h3>
-                                <ul class="resume-bullets compact-bullets">
-                                    <li><strong>LeetCode:</strong> Rating 2100+ (Top 2% globally). Solved 800+ data structure and logic problems.</li>
-                                    <li><strong>CodeChef:</strong> 5-Star rated coder (Max Rating: 2000).</li>
-                                    <li><strong>IBM Recognition:</strong> Manager accolades for pipeline acceleration and critical system stabilization.</li>
-                                </ul>
-                            </div>
-
-                            <div class="resume-section">
-                                <h3 class="resume-section-title"><i class="fa-solid fa-certificate"></i> Certifications</h3>
-                                <ul class="resume-bullets compact-bullets">
-                                    <li><strong>AWS Cloud Practitioner</strong> - Udemy</li>
-                                    <li><strong>Clean Code Design</strong> - Udemy</li>
-                                    <li><strong>Docker Mastery</strong> - Udemy</li>
-                                    <li><strong>Linux Systems Administration</strong> - Udemy</li>
-                                    <li><strong>AI/ML Foundation</strong> - Udemy</li>
-                                </ul>
-                            </div>
-                            
-                            <div class="resume-section">
-                                <h3 class="resume-section-title"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
-                                <div class="resume-edu-item">
-                                    <strong>Bachelor of Technology (B.Tech)</strong>
-                                    <div>Computer Science & Engineering</div>
-                                    <div class="resume-edu-date">Graduated: 2023</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <iframe src="Akshad_Dhawan_Resume.pdf" style="width: 100%; height: 100%; border: none;"></iframe>
             </div>
         </div>
     </div>
@@ -726,6 +617,6 @@
     </div>
 
     <!-- Main JavaScript Logic -->
-    <script src="main.js?v=1.0.1"></script>
+    <script src="main.js?v=2.0.0"></script>
 </body>
 </html>
